@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Merchant Center custom application for authoring configurable bundles",
   "private": true,
+  "engines": {
+    "node": "^22.23.4 || ^24.22.1"
+  },
   "scripts": {
     "postinstall": "chakra typegen node_modules/@commercetools/nimbus/dist/theme.es.js",
     "build": "mc-scripts build",
