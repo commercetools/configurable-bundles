@@ -1,0 +1,23 @@
+query SearchAllProducts($query: SearchQueryInput, $locale: Locale!) {
+  productsSearch(query: $query, limit: 50) {
+    total
+    results {
+      id
+      product {
+        id
+        key
+        productType {
+          key
+        }
+        masterData {
+          current {
+            name(locale: $locale)
+            masterVariant {
+              sku
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+query getProductVariants($id: String!) {
+  product(id: $id) {
+    id
+    masterData {
+      current {
+        allVariants {
+          sku
+        }
+      }
+    }
+  }
+}

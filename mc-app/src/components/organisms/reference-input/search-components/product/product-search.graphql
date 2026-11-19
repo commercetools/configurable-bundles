@@ -1,0 +1,28 @@
+query SearchProducts(
+  $query: SearchQueryInput
+  $limit: Int
+  $offset: Int
+  $locale: Locale!
+) {
+  productsSearch(query: $query, limit: $limit, offset: $offset) {
+    total
+    results {
+      id
+      product {
+        id
+        key
+        productType {
+          key
+        }
+        masterData {
+          current {
+            name(locale: $locale)
+            masterVariant {
+              sku
+            }
+          }
+        }
+      }
+    }
+  }
+}

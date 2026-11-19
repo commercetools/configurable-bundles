@@ -1,0 +1,12 @@
+{
+  "extends": "@commercetools-frontend/application-config/tsconfig-mc-app.json",
+  "compilerOptions": {
+    "typeRoots": ["@types", "@types-extensions", "node_modules/@types"],
+    // Allow tsc to resolve dependencies of `@types` packages in the way pnpm sets up the `node_modules`.
+    "preserveSymlinks": false,
+    // Third-party .d.ts files (app-kit, Apollo, react-use via Nimbus) do not type-check cleanly
+    // against React 19; `yarn typecheck` should report problems in our own `src` only.
+    "skipLibCheck": true
+  },
+  "include": ["src"]
+}
